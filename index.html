@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Karan Kushal Vambravilli — Electronics &amp; Communication Engineering Student specializing in embedded systems, digital electronics, VLSI fundamentals, and Python/MATLAB simulation." />
+  <meta name="theme-color" content="#070b12" />
+  <title>Karan Kushal Vambravilli — ECE Engineer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress rail -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Background subtle PCB grid & ambient glow -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Karan Kushal Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="7" y="7" width="14" height="14" rx="2.5"></rect>
+            <path d="M10 2v5M14 2v5M18 2v5M10 21v5M14 21v5M18 21v5M2 10h5M2 14h5M2 18h5M21 10h5M21 14h5M21 18h5"></path>
+            <circle cx="14" cy="14" r="2.2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">KK<span class="brand-dot">.</span>ECE</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="assets/Karan_Kushal_Resume.pdf" download="Karan_Kushal_Vambravilli_Resume.pdf" class="btn btn-sm btn-outline header-resume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating side section rail -->
+  <aside class="section-rail" aria-label="Section index">
+    <a href="#top" class="rail-item active" data-section="top"><span>01</span><em class="rail-label">Home</em></a>
+    <a href="#about" class="rail-item" data-section="about"><span>02</span><em class="rail-label">Objective</em></a>
+    <a href="#experience" class="rail-item" data-section="experience"><span>03</span><em class="rail-label">Journey</em></a>
+    <a href="#skills" class="rail-item" data-section="skills"><span>04</span><em class="rail-label">Skills</em></a>
+    <a href="#projects" class="rail-item" data-section="projects"><span>05</span><em class="rail-label">Projects</em></a>
+    <a href="#certifications" class="rail-item" data-section="certifications"><span>06</span><em class="rail-label">Certs</em></a>
+    <a href="#contact" class="rail-item" data-section="contact"><span>07</span><em class="rail-label">Contact</em></a>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" data-section-anchor="top">
+      <canvas id="signalCanvas" class="signal-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal-hero" style="--d: 0ms;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open for Campus Placements &bull; Class of 2027</span>
+          </div>
+
+          <p class="hero-eyebrow mono reveal-hero" style="--d: 80ms;">
+            <span class="accent-cyan">SYS://</span> PORTFOLIO &mdash; VISAKHAPATNAM, IN
+          </p>
+
+          <h1 class="hero-title reveal-hero" style="--d: 140ms;">
+            Karan Kushal<br />
+            <span class="gradient-text">Vambravilli</span>
+          </h1>
+
+          <p class="hero-role reveal-hero" style="--d: 220ms;">
+            Electronics &amp; Communication Engineering Student
+          </p>
+
+          <p class="hero-summary reveal-hero" style="--d: 300ms;">
+            Building practical hardware systems across <strong>embedded control</strong>,
+            <strong>digital electronics &amp; VLSI fundamentals</strong>, and
+            <strong>computer-vision prototyping</strong> — translating core theory into working circuits and code.
+          </p>
+
+          <div class="hero-cta reveal-hero" style="--d: 380ms;">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="assets/Karan_Kushal_Resume.pdf" download="Karan_Kushal_Vambravilli_Resume.pdf" class="btn btn-outline magnetic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+
+          <div class="hero-meta reveal-hero" style="--d: 460ms;">
+            <a href="https://www.linkedin.com/in/karan-kushal-v" target="_blank" rel="noopener noreferrer" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>linkedin.com/in/karan-kushal-v</span>
+            </a>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Thagarapuvalasa, Visakhapatnam</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-parallax="0.08">
+          <div class="portrait-card reveal-hero" style="--d: 260ms;">
+            <span class="fiducial fiducial--tl" aria-hidden="true"></span>
+            <span class="fiducial fiducial--tr" aria-hidden="true"></span>
+            <span class="fiducial fiducial--bl" aria-hidden="true"></span>
+            <span class="fiducial fiducial--br" aria-hidden="true"></span>
+
+            <div class="portrait-frame">
+              <img src="assets/profile.jpg" alt="Portrait of Karan Kushal Vambravilli" width="967" height="1310" />
+              <div class="portrait-overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="portrait-caption">
+              <div>
+                <span class="mono label-xs">NODE_ID</span>
+                <p class="mono caption-val">23981A04C9</p>
+              </div>
+              <div class="caption-right">
+                <span class="mono label-xs">DISCIPLINE</span>
+                <p class="mono caption-val accent-amber">B.TECH &bull; ECE</p>
+              </div>
+            </div>
+
+            <!-- Floating micro badges -->
+            <div class="float-chip float-chip--top" data-parallax="-0.06">
+              <span class="chip-dot chip-dot--cyan"></span>
+              <span class="mono">Embedded &amp; VLSI</span>
+            </div>
+            <div class="float-chip float-chip--bottom" data-parallax="0.05">
+              <span class="chip-dot chip-dot--amber"></span>
+              <span class="mono">Raghu Engg. College</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to Career Objective">
+        <span class="mono">SCROLL</span>
+        <span class="scroll-line"><i></i></span>
+      </a>
+    </section>
+
+    <!-- Domain Ticker Strip -->
+    <div class="marquee-band" aria-label="Core engineering domains">
+      <div class="marquee-track">
+        <span>Analog &amp; Digital Electronics</span><i class="sep">&#9670;</i>
+        <span>Embedded Systems</span><i class="sep">&#9670;</i>
+        <span>Verilog HDL &amp; VLSI</span><i class="sep">&#9670;</i>
+        <span>Raspberry Pi &amp; OpenCV</span><i class="sep">&#9670;</i>
+        <span>L298N Motor Control</span><i class="sep">&#9670;</i>
+        <span>MATLAB Signal Analysis</span><i class="sep">&#9670;</i>
+        <span>PCB Basic Design</span><i class="sep">&#9670;</i>
+        <span>Circuit Troubleshooting</span><i class="sep">&#9670;</i>
+        <!-- duplicate for seamless loop -->
+        <span>Analog &amp; Digital Electronics</span><i class="sep">&#9670;</i>
+        <span>Embedded Systems</span><i class="sep">&#9670;</i>
+        <span>Verilog HDL &amp; VLSI</span><i class="sep">&#9670;</i>
+        <span>Raspberry Pi &amp; OpenCV</span><i class="sep">&#9670;</i>
+        <span>L298N Motor Control</span><i class="sep">&#9670;</i>
+        <span>MATLAB Signal Analysis</span><i class="sep">&#9670;</i>
+        <span>PCB Basic Design</span><i class="sep">&#9670;</i>
+        <span>Circuit Troubleshooting</span><i class="sep">&#9670;</i>
+      </div>
+    </div>
+
+    <!-- Section 02: Career Objective & Highlights -->
+    <section id="about" class="section" data-section-anchor="about">
+      <div class="container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-index mono">02 / OBJECTIVE</span>
+          <h2 class="section-title">Grounded in fundamentals, built for practical engineering.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="objective-card spotlight-card" data-reveal="fade-right">
+            <div class="card-tag mono">CAREER OBJECTIVE</div>
+            <blockquote class="objective-quote">
+              &ldquo;To secure an entry-level position through campus placements in the field of
+              Electronics and Communication Engineering, where I can apply my academic knowledge,
+              gain practical industry exposure, and grow as a skilled electronics professional.&rdquo;
+            </blockquote>
+            <div class="objective-footer mono">
+              <span>Raghu Engineering College (2023&ndash;2027)</span>
+              <span class="accent-emerald">&#9679; Ready to contribute</span>
+            </div>
+          </div>
+
+          <div class="highlights-grid" data-reveal="stagger">
+            <article class="stat-card spotlight-card">
+              <span class="stat-num mono" data-count="2">0</span>
+              <h3 class="stat-label">Internships</h3>
+              <p class="stat-desc">Embedded Systems &amp; Digital Electronics / VLSI training tracks in 2026.</p>
+            </article>
+            <article class="stat-card spotlight-card">
+              <span class="stat-num mono" data-count="3">0</span>
+              <h3 class="stat-label">Academic Projects</h3>
+              <p class="stat-desc">Hands-on builds spanning Raspberry Pi vision, L298N motor control &amp; MATLAB.</p>
+            </article>
+            <article class="stat-card spotlight-card">
+              <span class="stat-num mono" data-count="6">0</span>
+              <h3 class="stat-label">Certifications</h3>
+              <p class="stat-desc">Python, C, HTML, Verilog HDL, MATLAB Onramp, and PCB Basic Design.</p>
+            </article>
+            <article class="stat-card spotlight-card">
+              <span class="stat-num mono">86.6%</span>
+              <h3 class="stat-label">Intermediate MPC</h3>
+              <p class="stat-desc">Consistent academic foundation in Mathematics, Physics &amp; Chemistry.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Core Strengths -->
+        <div class="strengths-row" data-reveal="stagger">
+          <div class="strength-item">
+            <span class="strength-idx mono">S1</span>
+            <p>Strong fundamentals in electronics subjects</p>
+          </div>
+          <div class="strength-item">
+            <span class="strength-idx mono">S2</span>
+            <p>Quick learner with a practical approach</p>
+          </div>
+          <div class="strength-item">
+            <span class="strength-idx mono">S3</span>
+            <p>Good teamwork and communication skills</p>
+          </div>
+          <div class="strength-item">
+            <span class="strength-idx mono">S4</span>
+            <p>Disciplined and organized</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Experience & Education Timeline -->
+    <section id="experience" class="section section-alt" data-section-anchor="experience">
+      <div class="container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-index mono">03 / EXPERIENCE &amp; EDUCATION</span>
+          <h2 class="section-title">Training &amp; academic trajectory.</h2>
+          <p class="section-sub">Scroll down to trace internships and academic milestones along the signal path.</p>
+        </div>
+
+        <div class="timeline-columns">
+          <!-- Internships -->
+          <div class="timeline-group">
+            <h3 class="group-heading mono" data-reveal="fade-up">
+              <span class="accent-cyan">&#9656;</span> INTERNSHIP EXPERIENCE
+            </h3>
+
+            <div class="timeline" data-timeline>
+              <div class="timeline-track" aria-hidden="true"><div class="timeline-fill"></div></div>
+
+              <article class="timeline-card spotlight-card" data-reveal="fade-left">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-date mono">MAY 2026 &ndash; JUL 2026</div>
+                <h4 class="timeline-title">Embedded Systems Intern</h4>
+                <p class="timeline-org">Avishkar Tech Solutions</p>
+                <div class="tag-row">
+                  <span class="chip">Embedded Systems</span>
+                  <span class="chip">Microcontrollers</span>
+                  <span class="chip">Hardware Interfacing</span>
+                </div>
+              </article>
+
+              <article class="timeline-card spotlight-card" data-reveal="fade-left">
+                <span class="timeline-node node-amber" aria-hidden="true"></span>
+                <div class="timeline-date mono">JUL 2026 &ndash; AUG 2026</div>
+                <h4 class="timeline-title">Digital Electronics &amp; VLSI Intern</h4>
+                <p class="timeline-org">Codec Technologies Pvt. Ltd.</p>
+                <div class="tag-row">
+                  <span class="chip">Digital Electronics</span>
+                  <span class="chip">VLSI Fundamentals</span>
+                  <span class="chip">Verilog HDL</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="timeline-group">
+            <h3 class="group-heading mono" data-reveal="fade-up">
+              <span class="accent-amber">&#9656;</span> EDUCATION
+            </h3>
+
+            <div class="timeline" data-timeline>
+              <div class="timeline-track" aria-hidden="true"><div class="timeline-fill fill-amber"></div></div>
+
+              <article class="timeline-card spotlight-card" data-reveal="fade-right">
+                <span class="timeline-node node-amber" aria-hidden="true"></span>
+                <div class="timeline-date mono">2023 &ndash; 2027 &bull; ONGOING</div>
+                <h4 class="timeline-title">B.Tech &mdash; Electronics &amp; Communication Engineering</h4>
+                <p class="timeline-org">Raghu Engineering College</p>
+                <p class="timeline-note">Core coursework across analog/digital electronics, devices &amp; circuits, communication systems, and embedded hardware.</p>
+              </article>
+
+              <article class="timeline-card spotlight-card" data-reveal="fade-right">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-date mono">2021 &ndash; 2023</div>
+                <h4 class="timeline-title">Intermediate (MPC)</h4>
+                <p class="timeline-org">Sri Chaitanya Junior College, Palasa</p>
+                <div class="score-meter">
+                  <div class="score-top mono"><span>Percentage</span><strong>86.6%</strong></div>
+                  <div class="meter-bar"><div class="meter-fill" data-width="86.6"></div></div>
+                </div>
+              </article>
+
+              <article class="timeline-card spotlight-card" data-reveal="fade-right">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-date mono">SECONDARY EDUCATION</div>
+                <h4 class="timeline-title">English Medium</h4>
+                <p class="timeline-org">Government School, Kasibugga, Srikakulam</p>
+                <div class="score-meter">
+                  <div class="score-top mono"><span>Percentage</span><strong>82%</strong></div>
+                  <div class="meter-bar"><div class="meter-fill" data-width="82"></div></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Technical & Software Skills -->
+    <section id="skills" class="section" data-section-anchor="skills">
+      <div class="container">
+        <div class="section-header header-split" data-reveal="fade-up">
+          <div>
+            <span class="section-index mono">04 / TECHNICAL STACK</span>
+            <h2 class="section-title">Skills &amp; capabilities.</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="electronics" role="tab" aria-selected="false">Core Electronics</button>
+            <button class="filter-btn" type="button" data-filter="embedded" role="tab" aria-selected="false">Embedded</button>
+            <button class="filter-btn" type="button" data-filter="programming" role="tab" aria-selected="false">Programming</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid" data-reveal="stagger">
+          <!-- Core Electronics -->
+          <article class="skill-card spotlight-card tilt-card" data-category="electronics">
+            <div class="skill-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h4l2-6 4 12 4-8 2 2h4"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">CORE ELECTRONICS</div>
+            <h3>Analog &amp; Digital Electronics</h3>
+            <p>Understanding of diodes, BJTs, op-amps, Boolean logic, combinational and sequential circuits.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="electronics">
+            <div class="skill-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">CORE ELECTRONICS</div>
+            <h3>Electronic Devices &amp; Circuits</h3>
+            <p>Biasing concepts, switching devices, power control fundamentals, and component-level behavior.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="electronics">
+            <div class="skill-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">CORE ELECTRONICS</div>
+            <h3>Circuit Analysis &amp; Troubleshooting</h3>
+            <p>Systematic fault tracing, breadboard verification, voltage/current checks, and circuit debugging.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="electronics">
+            <div class="skill-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+              </svg>
+            </div>
+            <div class="skill-cat mono">CORE ELECTRONICS</div>
+            <h3>Basics of Communication Systems</h3>
+            <p>Foundational modulation principles, signal bandwidth, and transmission-reception concepts.</p>
+          </article>
+
+          <!-- Embedded & Hardware -->
+          <article class="skill-card spotlight-card tilt-card" data-category="embedded">
+            <div class="skill-icon icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                <path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">EMBEDDED &amp; HARDWARE</div>
+            <h3>Microcontroller Fundamentals</h3>
+            <p>Pin architecture, digital I/O, PWM basics, and interfacing peripherals with Embedded C concepts.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="embedded">
+            <div class="skill-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="7"></circle>
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">EMBEDDED &amp; HARDWARE</div>
+            <h3>DC Motors &amp; Basic Interfacing</h3>
+            <p>Speed and direction control using H-bridge motor drivers like L298N with safe power wiring.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="embedded">
+            <div class="skill-icon icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"></path>
+                <circle cx="12" cy="9" r="2.5"></circle>
+              </svg>
+            </div>
+            <div class="skill-cat mono">EMBEDDED &amp; HARDWARE</div>
+            <h3>Sensors &amp; Control Concepts</h3>
+            <p>Input sensing, feedback intuition, threshold-based switching, and actuator actuation loops.</p>
+          </article>
+
+          <!-- Programming & Simulation -->
+          <article class="skill-card spotlight-card tilt-card" data-category="programming">
+            <div class="skill-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div class="skill-cat mono">PROGRAMMING &amp; SOFTWARE</div>
+            <h3>Python &amp; OpenCV Basics</h3>
+            <p>Basic logic building, simple scripts, and computer-vision prototyping on Raspberry Pi 4.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="programming">
+            <div class="skill-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18h18M4 15l4-7 4 5 4-9 4 11"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">SIMULATION &amp; MODELING</div>
+            <h3>MATLAB (Basic)</h3>
+            <p>Mathematical modeling, plotting, signal visualization, and academic circuit/signal analysis.</p>
+          </article>
+
+          <article class="skill-card spotlight-card tilt-card" data-category="programming">
+            <div class="skill-icon icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path>
+              </svg>
+            </div>
+            <div class="skill-cat mono">SOFTWARE &amp; FIRMWARE</div>
+            <h3>C, Embedded C &amp; Java</h3>
+            <p>C programming fundamentals, basic Embedded C understanding, and simple Java scripts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Academic Projects -->
+    <section id="projects" class="section section-alt" data-section-anchor="projects">
+      <div class="container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-index mono">05 / ACADEMIC PROJECTS</span>
+          <h2 class="section-title">Featured builds &amp; live simulations.</h2>
+          <p class="section-sub">Each project includes a real-time interactive browser simulation modeled on its core engineering concept.</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Segment-Based Intelligent Headlight System -->
+          <article class="project-feature spotlight-card" data-reveal="fade-up">
+            <div class="project-info">
+              <div class="project-top">
+                <span class="project-num mono">PROJECT 01</span>
+                <span class="badge-live mono"><i></i> INTERACTIVE DEMO</span>
+              </div>
+              <h3 class="project-title">Segment-Based Intelligent Headlight System</h3>
+              <p class="project-desc">
+                An adaptive automotive headlight prototype engineered to minimize glare for oncoming drivers.
+                Uses <strong>Raspberry Pi 4</strong>, <strong>Python</strong>, <strong>OpenCV</strong>, and a
+                <strong>Camera Module</strong> to detect oncoming vehicles and selectively switch off targeted zones
+                across <strong>10 independently controlled LED/laser segments</strong>.
+              </p>
+
+              <ul class="project-points">
+                <li>Real-time vehicle detection pipeline using OpenCV and Pi Camera Module.</li>
+                <li>Adaptive anti-glare logic preserves full road illumination outside the oncoming zone.</li>
+                <li>Individual switching across 10 independent LED/laser headlight segments.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="chip">Raspberry Pi 4</span>
+                <span class="chip">Python</span>
+                <span class="chip">OpenCV</span>
+                <span class="chip">Camera Module</span>
+                <span class="chip">10-Segment LED Array</span>
+              </div>
+
+              <button class="btn btn-outline btn-sm open-modal" type="button" data-project="headlight">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-demo">
+              <div class="demo-header mono">
+                <span>ADAPTIVE BEAM SIMULATOR</span>
+                <span id="headlightReadout" class="accent-cyan">ACTIVE: 8/10 SEG</span>
+              </div>
+
+              <div class="headlight-stage" id="headlightStage">
+                <div class="road-lanes" aria-hidden="true"></div>
+                <div class="oncoming-car" id="oncomingCar" title="Oncoming vehicle detected by OpenCV">
+                  <span class="car-lamp"></span>
+                  <span class="car-label mono">DETECTED</span>
+                  <span class="car-lamp"></span>
+                </div>
+
+                <div class="beam-array" id="beamArray" aria-label="10 LED beam cones"></div>
+                <div class="led-strip" id="ledStrip" aria-label="10 LED segments status"></div>
+              </div>
+
+              <div class="demo-controls">
+                <label class="control-label mono" for="carPosition">
+                  <span>Oncoming Vehicle Position</span>
+                  <strong id="carPosVal">50%</strong>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="carPosition" min="5" max="95" value="50" class="range-input" />
+                  <button type="button" id="autoSweepBtn" class="mini-btn mono active">AUTO</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Motor Control System -->
+          <article class="project-feature project-feature--reverse spotlight-card" data-reveal="fade-up">
+            <div class="project-info">
+              <div class="project-top">
+                <span class="project-num mono">PROJECT 02</span>
+                <span class="badge-live badge-amber mono"><i></i> INTERACTIVE DEMO</span>
+              </div>
+              <h3 class="project-title">DC Motor Control System (L298N)</h3>
+              <p class="project-desc">
+                Designed and implemented a dual-direction DC motor control circuit using the
+                <strong>L298N H-bridge motor driver</strong>. Demonstrates reliable speed regulation,
+                direction reversal, and proper circuit protection practices.
+              </p>
+
+              <ul class="project-points">
+                <li>Developed a DC motor control system built around the L298N motor driver.</li>
+                <li>Performed forward/reverse direction and speed control through clean circuit design.</li>
+                <li>Strengthened practical understanding of power electronics and motor control.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="chip">L298N Driver</span>
+                <span class="chip">H-Bridge Logic</span>
+                <span class="chip">PWM Speed Control</span>
+                <span class="chip">Power Electronics</span>
+              </div>
+
+              <button class="btn btn-outline btn-sm open-modal" type="button" data-project="motor">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-demo">
+              <div class="demo-header mono">
+                <span>L298N H-BRIDGE BENCH</span>
+                <span id="motorReadout" class="accent-amber">FWD &bull; 65% PWM</span>
+              </div>
+
+              <div class="motor-stage">
+                <div class="motor-ring" id="motorRing">
+                  <div class="rotor" id="motorRotor">
+                    <span class="blade"></span>
+                    <span class="blade blade--b"></span>
+                    <span class="hub"></span>
+                  </div>
+                </div>
+
+                <div class="hbridge-pins mono">
+                  <div class="pin-box">
+                    <span>IN1</span>
+                    <strong id="pinIn1" class="pin-high">HIGH</strong>
+                  </div>
+                  <div class="pin-box">
+                    <span>IN2</span>
+                    <strong id="pinIn2" class="pin-low">LOW</strong>
+                  </div>
+                  <div class="pin-box">
+                    <span>ENA</span>
+                    <strong id="pinEna" class="pin-pwm">65%</strong>
+                  </div>
+                  <div class="pin-box">
+                    <span>STATE</span>
+                    <strong id="pinState" class="accent-emerald">CW</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-controls">
+                <div class="dir-buttons" role="group" aria-label="Motor direction">
+                  <button type="button" class="mini-btn mono" data-dir="rev">&#9664; REV</button>
+                  <button type="button" class="mini-btn mono" data-dir="stop">&#9632; STOP</button>
+                  <button type="button" class="mini-btn mono active" data-dir="fwd">FWD &#9654;</button>
+                </div>
+                <label class="control-label mono" for="motorPwm" style="margin-top: 10px;">
+                  <span>PWM Duty Cycle</span>
+                  <strong id="pwmVal">65%</strong>
+                </label>
+                <input type="range" id="motorPwm" min="0" max="100" value="65" class="range-input range-amber" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: MATLAB-Based Simulations -->
+          <article class="project-feature spotlight-card" data-reveal="fade-up">
+            <div class="project-info">
+              <div class="project-top">
+                <span class="project-num mono">PROJECT 03</span>
+                <span class="badge-live badge-emerald mono"><i></i> INTERACTIVE DEMO</span>
+              </div>
+              <h3 class="project-title">MATLAB-Based Simulations (Academic Level)</h3>
+              <p class="project-desc">
+                Academic modeling and signal visualization suite developed to turn abstract mathematical
+                equations and electronics principles into clear, observable waveforms and plots.
+              </p>
+
+              <ul class="project-points">
+                <li>Used MATLAB for basic signal plotting, waveform generation, and analysis.</li>
+                <li>Simulated foundational mathematical and electronics-related models.</li>
+                <li>Built intuitive visual understanding of amplitude, frequency, and damping behavior.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="chip">MATLAB</span>
+                <span class="chip">Signal Plotting</span>
+                <span class="chip">Math Modeling</span>
+                <span class="chip">Waveform Analysis</span>
+              </div>
+
+              <button class="btn btn-outline btn-sm open-modal" type="button" data-project="matlab">
+                <span>View Case Study</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-demo">
+              <div class="demo-header mono">
+                <span>SIGNAL PLOTTER</span>
+                <span id="waveReadout" class="accent-emerald">f = 2.0 Hz &bull; A = 0.8</span>
+              </div>
+
+              <div class="scope-stage">
+                <canvas id="waveCanvas" width="460" height="190" aria-label="Interactive signal waveform oscilloscope"></canvas>
+              </div>
+
+              <div class="demo-controls">
+                <div class="dir-buttons wave-tabs" role="group" aria-label="Waveform type">
+                  <button type="button" class="mini-btn mono active" data-wave="sine">SINE</button>
+                  <button type="button" class="mini-btn mono" data-wave="square">SQUARE</button>
+                  <button type="button" class="mini-btn mono" data-wave="damped">DAMPED</button>
+                  <button type="button" class="mini-btn mono" data-wave="am">AM</button>
+                </div>
+                <div class="dual-sliders">
+                  <label class="control-label mono" for="waveFreq">
+                    <span>Frequency</span>
+                    <strong id="freqVal">2.0 Hz</strong>
+                    <input type="range" id="waveFreq" min="0.5" max="5" step="0.1" value="2" class="range-input range-emerald" />
+                  </label>
+                  <label class="control-label mono" for="waveAmp">
+                    <span>Amplitude</span>
+                    <strong id="ampVal">0.80</strong>
+                    <input type="range" id="waveAmp" min="0.2" max="1" step="0.05" value="0.8" class="range-input range-emerald" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Certifications -->
+    <section id="certifications" class="section" data-section-anchor="certifications">
+      <div class="container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-index mono">06 / CERTIFICATIONS</span>
+          <h2 class="section-title">Verified learning &amp; hands-on credentials.</h2>
+        </div>
+
+        <div class="certs-grid" data-reveal="stagger">
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-01</span>
+              <span class="cert-badge mono">HARDWARE</span>
+            </div>
+            <h3>Verilog HDL &ndash; Hands On</h3>
+            <p>Practical hardware description language modeling, digital logic simulation, and RTL fundamentals.</p>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-02</span>
+              <span class="cert-badge mono badge-amber-soft">DESIGN</span>
+            </div>
+            <h3>PCB Basic Design</h3>
+            <p>Foundational schematic capture, footprint awareness, routing concepts, and board layout principles.</p>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-03</span>
+              <span class="cert-badge mono badge-emerald-soft">SIMULATION</span>
+            </div>
+            <h3>MATLAB Onramp</h3>
+            <p>Core MATLAB syntax, arrays, plotting, visualization, and mathematical modeling workflows.</p>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-04</span>
+              <span class="cert-badge mono">CODE</span>
+            </div>
+            <h3>Python</h3>
+            <p>Logic building, scripting fundamentals, and clean problem-solving with Python.</p>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-05</span>
+              <span class="cert-badge mono badge-amber-soft">CODE</span>
+            </div>
+            <h3>C Programming</h3>
+            <p>Structured programming, memory fundamentals, control flow, and embedded-ready syntax.</p>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card">
+            <div class="cert-top">
+              <span class="cert-id mono">CERT-06</span>
+              <span class="cert-badge mono badge-emerald-soft">WEB</span>
+            </div>
+            <h3>HTML</h3>
+            <p>Semantic document structure and foundational web markup for modern interfaces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Contact -->
+    <section id="contact" class="section section-alt" data-section-anchor="contact">
+      <div class="container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-index mono">07 / CONNECT</span>
+          <h2 class="section-title">Let&rsquo;s build something meaningful.</h2>
+          <p class="section-sub">Reach out for campus placement roles, internships, or hardware collaborations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-channels" data-reveal="fade-right">
+            <div class="channel-card spotlight-card">
+              <div class="channel-icon icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="mono label-xs">PERSONAL EMAIL</span>
+                <a href="mailto:vambravillikarankushal2006@gmail.com">vambravillikarankushal2006@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn mono" data-copy="vambravillikarankushal2006@gmail.com" aria-label="Copy personal email">Copy</button>
+            </div>
+
+            <div class="channel-card spotlight-card">
+              <div class="channel-icon icon-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="mono label-xs">COLLEGE EMAIL</span>
+                <a href="mailto:23981a04c9@raghuenggcollege.in">23981a04c9@raghuenggcollege.in</a>
+              </div>
+              <button type="button" class="copy-btn mono" data-copy="23981a04c9@raghuenggcollege.in" aria-label="Copy college email">Copy</button>
+            </div>
+
+            <div class="channel-card spotlight-card">
+              <div class="channel-icon icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="mono label-xs">PHONE</span>
+                <a href="tel:+919849415263">+91 9849415263</a>
+              </div>
+              <button type="button" class="copy-btn mono" data-copy="9849415263" aria-label="Copy phone number">Copy</button>
+            </div>
+
+            <div class="channel-card spotlight-card">
+              <div class="channel-icon icon-cyan">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="mono label-xs">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/karan-kushal-v" target="_blank" rel="noopener noreferrer">in/karan-kushal-v</a>
+              </div>
+              <a href="https://www.linkedin.com/in/karan-kushal-v" target="_blank" rel="noopener noreferrer" class="copy-btn mono">Open</a>
+            </div>
+          </div>
+
+          <form class="contact-form spotlight-card" id="contactForm" data-reveal="fade-left" novalidate>
+            <h3 class="form-title">Send a quick message</h3>
+            <p class="form-sub">Opens your default mail app pre-addressed to Karan.</p>
+
+            <div class="field">
+              <label for="senderName" class="mono">YOUR NAME</label>
+              <input id="senderName" name="name" type="text" placeholder="e.g. Recruiter / Hiring Manager" required />
+            </div>
+
+            <div class="field">
+              <label for="senderEmail" class="mono">YOUR EMAIL</label>
+              <input id="senderEmail" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+
+            <div class="field">
+              <label for="senderMessage" class="mono">MESSAGE</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Karan, we'd love to connect regarding..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full magnetic">
+              <span>Compose Email</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="declaration-box">
+        <span class="mono label-xs">DECLARATION</span>
+        <p>&ldquo;I hereby declare that the information provided above is true and correct to the best of my knowledge.&rdquo;</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="mono">&copy; <span id="year">2026</span> Karan Kushal Vambravilli &bull; Visakhapatnam, Andhra Pradesh</p>
+        <div class="footer-actions">
+          <button type="button" class="text-btn mono" onclick="window.print()">Print Page</button>
+          <a href="assets/Karan_Kushal_Resume.pdf" download="Karan_Kushal_Vambravilli_Resume.pdf" class="text-btn mono">PDF Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Circular Back-to-Top button with scroll progress ring -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="ring-bg" cx="22" cy="22" r="19"></circle>
+      <circle class="ring-fg" id="ringProgress" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <svg class="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
